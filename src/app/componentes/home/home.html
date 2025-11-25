@@ -1,0 +1,53 @@
+<div class="min-h-screen w-full" style="background-color: 
+#131C3B">
+
+  <div class="header mb-6 p-4 rounded-xl bg-white shadow-md border border-gray-100 " style="background-color: #E8EAF6">
+    <h2 class="text-3xl font-bold text-gray-800 flex items-center gap-2">
+      Personajes
+    </h2>
+
+    <!-- Favoritos -->
+    <div 
+      *ngIf="favorito"
+      class="favorito-header mt-4 cursor-pointer p-4 bg-yellow-100 border border-yellow-300 rounded-lg shadow-sm" 
+      (click)="mostrarFavorito()"
+    >
+      <div class="flex items-center gap-2 text-yellow-500 text-2xl font-semibold">
+        ⭐ <span class="text-gray-700 text-lg">Favoritos</span>
+      </div>
+
+      <ul class="mt-2 ml-6 space-y-1">
+        <li 
+          *ngFor="let f of favorito"
+          (click)="showFavorite(f)"
+          class="cursor-pointer text-gray-700 hover:text-blue-600 hover:translate-x-1 transition-all"
+        >
+          • {{ f.name }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Contenedor principal en flex -->
+  <div class="flex gap-6 mt-6">
+
+    <div class="w-1/2 overflow-x-auto">
+      <app-lista
+        (selectCharacter)="onCharacterSelected($event)"
+        (charactersLoaded)="onCharactersLoaded($event)">
+      </app-lista>
+    </div>
+
+    <div class="w-1/2">
+      <app-detalles-lista 
+        [character]="selectedCharacter">
+      </app-detalles-lista>
+    </div>
+
+  </div>
+
+  <div class="mt-10 p-4 border-t pt-6">
+    <app-total [characters]="allCharacters"></app-total>
+  </div>
+
+</div>

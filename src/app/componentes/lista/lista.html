@@ -1,0 +1,93 @@
+
+
+<div class="text-2xl">
+
+
+<div class="filters mb-6 flex gap-4 items-center">
+<!-- Campo Nombre -->
+<input 
+  placeholder="Buscar nombre" 
+  [formControl]="form.controls.name"
+  class="w-full md:w-1/2 px-4 py-3 
+         rounded-xl 
+         border-2 border-slate-300 
+         focus:border-blue-600 focus:ring-2 focus:ring-blue-300 
+         outline-none transition 
+         shadow-md bg-white"
+>
+
+<!-- Campo Species -->
+<input 
+  placeholder="Buscar por especie" 
+  [formControl]="form.controls.species"
+  class="w-full md:w-1/2 px-4 py-3 
+         rounded-xl 
+         border-2 border-slate-300 
+         focus:border-green-600 focus:ring-2 focus:ring-green-300 
+         outline-none transition
+         shadow-md bg-white"
+>
+
+</div>
+<table class="text-2xl min-w-full table-fixed 
+               border-4 border-slate-300 
+               rounded-2xl overflow-hidden 
+               shadow-lg bg-slate-50">
+  
+  <thead class="bg-blue-700 text-white text-xl">
+    <tr class="text-center">
+      <th class="py-3">Nombre</th>
+      <th class="py-3">Estado</th>
+      <th class="py-3">Especie</th>
+      <th class="py-3">Tipo</th>
+      <th class="py-3">Género</th>
+      <th class="py-3">Creado</th>
+      <th class="py-3">Favorito</th>
+    </tr>
+  </thead>
+
+  <tbody class="text-black">
+    <tr *ngFor="let c of (characters$ | async)"
+        (click)="select(c)"
+        resaltar="#fff59d"
+        class="hover:bg-gray-100 transition-all cursor-pointer border-b border-gray-300">
+
+      <td class="px-4 py-3 font-medium"
+          [innerHTML]="c.name | resaltarBusquedas:(form.controls.name.value ?? '')">
+      </td>
+
+      <td class="px-4 py-3">{{ c.status }}</td>
+
+      <td class="px-4 py-3"
+          [innerHTML]="c.species | resaltarBusquedas:(form.controls.species.value ?? '')">
+      </td>
+
+      <td class="px-4 py-3">{{ c.type || '-' }}</td>
+
+      <td class="px-4 py-3">{{ c.gender }}</td>
+
+      <td class="px-4 py-3">{{ c.created | date:'short' }}</td>
+
+      <td class="px-4 py-3">
+        <span
+          (click)="setFavRedux(c, $event)"
+          class="fav-icon text-3xl transition-transform hover:scale-125"
+          [class.is-fav]="isFav(c.id) | async"
+        >
+          ⭐
+        </span>
+      </td>
+
+    </tr>
+  </tbody>
+
+</table>
+
+
+<div class="pager">
+  <button (click)="changePage( page$.value - 1 )" [disabled]="page$.value <= 1">Prev</button>
+  <button (click)="changePage( page$.value + 1 )">Next</button>
+</div>
+
+
+</div>

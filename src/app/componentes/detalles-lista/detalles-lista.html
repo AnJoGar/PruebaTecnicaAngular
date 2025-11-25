@@ -1,0 +1,72 @@
+<div 
+  *ngIf="character" 
+  class="text-2xl p-6 bg-white rounded-xl shadow-md border border-gray-200 max-w-3xl mx-auto"
+>
+
+  <!-- LAYOUT HORIZONTAL -->
+  <div class="text-2xl flex flex-col md:flex-row gap-6">
+
+    <!-- IMAGEN -->
+    <div class="flex-shrink-0 flex justify-center md:justify-start">
+      <img 
+        [src]="character.image" 
+        class="rounded-lg shadow-md w-64 h-auto"
+      >
+    </div>
+
+    <!-- DESCRIPCIÓN -->
+    <div class="flex-1">
+
+      <!-- NOMBRE -->
+      <h3 class="text-4xl font-bold text-gray-800 mb-4">
+        {{ character.name }}
+      </h3>
+
+      <!-- DETALLES -->
+      <div *ngIf="details$ | async as d" class="space-y-8">
+
+        <!-- ORIGIN -->
+        <div>
+          <h4 class="text-3xl font-semibold text-blue-600 mb-2">Origen</h4>
+          <div class="pl-3 text-xl text-gray-700 space-y-2">
+            <p>
+              <span class="font-medium">Nombre:</span> 
+              {{ d.details.origin?.name || 'Sin origen' }}
+            </p>
+            <p>
+              <span class="font-medium">Residente:</span> 
+              {{ d.originResident?.name || 'No tiene' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- LOCATION -->
+        <div>
+          <h4 class="text-3xl font-semibold text-green-600 mb-2">Localización</h4>
+          <div class="pl-3 text-xl text-gray-700 space-y-2">
+            <p>
+              <span class="font-medium">Nombre:</span> 
+              {{ d.details.location?.name || 'Sin localización' }}
+            </p>
+            <p>
+              <span class="font-medium">Residente:</span> 
+              {{ d.locationResident?.name || 'No tiene' }}
+            </p>
+          </div>
+        </div>
+
+        <!-- EPISODE -->
+        <div>
+          <h4 class="text-3xl font-semibold text-purple-600 mb-2">Episodio</h4>
+          <div class="pl-3 text-xl text-gray-700">
+            <p>
+              <span class="font-medium">Primer Episodio:</span> 
+              {{ d.episode?.name || 'No tiene' }}
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

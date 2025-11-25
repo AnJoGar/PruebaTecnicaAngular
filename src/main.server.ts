@@ -1,7 +1,30 @@
-import { bootstrapApplication } from '@angular/platform-browser';
+import { bootstrapApplication, BootstrapContext } from '@angular/platform-browser';
 import { App } from './app/app';
-import { config } from './app/app.config.server';
+import { appConfig } from './app/app.config';
 
-const bootstrap = () => bootstrapApplication(App, config);
+// NgRx
+
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+
+// Igual que main.ts pero compatible con SSR
+const bootstrap = (context: BootstrapContext) =>
+  bootstrapApplication(App, {
+    ...appConfig,
+    providers: [
+      ...(appConfig.providers ?? []),
+
+      // Root Store vacío (requerido por NgRx)
+      
+
+     
+      provideStoreDevtools({
+        maxAge: 25,
+        logOnly: false,
+        connectInZone: true
+      }),
+    ]
+  }, 
+  context
+);
 
 export default bootstrap;

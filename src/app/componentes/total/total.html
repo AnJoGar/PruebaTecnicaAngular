@@ -1,0 +1,36 @@
+<div class=" text-xl p-6 bg-white rounded-xl shadow-md space-y-6 max-w-md mx-auto border border-gray-100">
+
+  <div>
+    <h3 class="font-bold text-xl mb-3 text-gray-800 flex items-center gap-2">
+    <span>Total por especies</span>
+    </h3>
+
+    <ul class="divide-y divide-gray-200">
+      <li 
+        *ngFor="let s of speciesCount | keyvalue" 
+        class="py-2 flex justify-between text-gray-700"
+      >
+        <span class="font-semibold">{{ s.key }}</span>
+        <span class="text-gray-600">{{ s.value }}</span>
+      </li>
+    </ul>
+  </div>
+
+
+  <div>
+    <h3 class="font-bold text-xl mb-3 text-gray-800 flex items-center gap-2">
+ <span>Total por tipos</span>
+    </h3>
+
+    <ul class="divide-y divide-gray-200">
+      <li 
+        *ngFor="let t of typeCount | keyvalue" 
+        class="py-2 flex justify-between text-gray-700"
+      >
+        <span class="font-semibold">{{ t.key }}</span>
+        <span class="text-gray-600">{{ t.value }}</span>
+      </li>
+    </ul>
+  </div>
+
+</div>
