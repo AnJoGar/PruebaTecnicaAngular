@@ -7,21 +7,16 @@
     </h2>
 
     <!-- Favoritos -->
-    <div 
-      *ngIf="favorito"
-      class="favorito-header mt-4 cursor-pointer p-4 bg-yellow-100 border border-yellow-300 rounded-lg shadow-sm" 
-      (click)="mostrarFavorito()"
-    >
+    <div *ngIf="favorito"
+      class="favorito-header mt-4 cursor-pointer p-4 bg-yellow-100 border border-yellow-300 rounded-lg shadow-sm"
+      (click)="mostrarFavorito()">
       <div class="flex items-center gap-2 text-yellow-500 text-2xl font-semibold">
         ⭐ <span class="text-gray-700 text-lg">Favoritos</span>
       </div>
 
       <ul class="mt-2 ml-6 space-y-1">
-        <li 
-          *ngFor="let f of favorito"
-          (click)="showFavorite(f)"
-          class="cursor-pointer text-gray-700 hover:text-blue-600 hover:translate-x-1 transition-all"
-        >
+        <li *ngFor="let f of favorito" (click)="showFavorite(f)"
+          class="cursor-pointer text-gray-700 hover:text-blue-600 hover:translate-x-1 transition-all">
           • {{ f.name }}
         </li>
       </ul>
@@ -32,15 +27,12 @@
   <div class="flex gap-6 mt-6">
 
     <div class="w-1/2 overflow-x-auto">
-      <app-lista
-        (selectCharacter)="onCharacterSelected($event)"
-        (charactersLoaded)="onCharactersLoaded($event)">
+      <app-lista (selectCharacter)="onCharacterSelected($event)" (charactersLoaded)="onCharactersLoaded($event)">
       </app-lista>
     </div>
 
     <div class="w-1/2">
-      <app-detalles-lista 
-        [character]="selectedCharacter">
+      <app-detalles-lista [character]="selectedCharacter">
       </app-detalles-lista>
     </div>
 

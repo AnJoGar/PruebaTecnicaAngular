@@ -10,15 +10,15 @@ export interface Character {
 @Injectable({ providedIn: 'root' })
 export class FavoritesService {
 
-private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private fav = new BehaviorSubject<Character[]>(
-  this.isBrowser
-    ? (JSON.parse(localStorage.getItem('favoriteList') || '[]') as Character[])
-    : []
-);
+    this.isBrowser
+      ? (JSON.parse(localStorage.getItem('favoriteList') || '[]') as Character[])
+      : []
+  );
 
-favorite$: Observable<Character[]> = this.fav.asObservable();
+  favorite$: Observable<Character[]> = this.fav.asObservable();
 
   addFavorite(character: Character) {
     const list = this.fav.value;
@@ -34,16 +34,16 @@ favorite$: Observable<Character[]> = this.fav.asObservable();
     this.fav.next(updated);
   }
 
-  get favorite(): Character[]  {
+  get favorite(): Character[] {
     return this.fav.value;
   }
 
- removeFavorite(c: Character): void {
+  removeFavorite(c: Character): void {
     this.fav.next(this.favorite.filter(f => f.id !== c.id)); // emite nueva referencia
   }
   isFavorite(id: number): boolean {
     return this.fav.value.some(f => f.id === id);
   }
-  
+
 
 }

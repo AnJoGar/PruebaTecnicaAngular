@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
 import { Lista } from '../lista/lista';
-import { DetallesLista } from '../detalles-lista/detalles-lista'; 
+import { DetallesLista } from '../detalles-lista/detalles-lista';
 import { CommonModule } from '@angular/common';
-import { FavoritesService, Character} from '../../servicios/favoritos';
+import { FavoritesService, Character } from '../../servicios/favoritos';
 import { Total } from '../total/total';
 import { FavoritesNgrxService } from '../../servicios/favoritos-ngrx.service';
 @Component({
   selector: 'app-home',
 
-  imports: [  
+  imports: [
     CommonModule,
     Lista,
     DetallesLista,
@@ -18,38 +18,38 @@ import { FavoritesNgrxService } from '../../servicios/favoritos-ngrx.service';
 })
 export class Home {
 
-    favorito: Character[] = [];
+  favorito: Character[] = [];
   seleccionado: Character | null = null;
-selectedCharacter: Character | null = null;
-selectedFavorites: Character[] = [];
-allCharacters: Character[] = [];
-  constructor(private favNgrxService: FavoritesNgrxService) {}
+  selectedCharacter: Character | null = null;
+  selectedFavorites: Character[] = [];
+  allCharacters: Character[] = [];
+  constructor(private favNgrxService: FavoritesNgrxService) { }
 
 
 
-onCharactersLoaded(list: Character[]) {
-  this.allCharacters = list;
-}
+  onCharactersLoaded(list: Character[]) {
+    this.allCharacters = list;
+  }
 
-ngOnInit() {
-  this.favNgrxService.favorites$.subscribe(f => {
-    this.favorito = f;
-  });
-}
+  ngOnInit() {
+    this.favNgrxService.favorites$.subscribe(f => {
+      this.favorito = f;
+    });
+  }
   seleccionar(c: Character) {
     this.seleccionado = c;
   }
-selectedCharacter1: any = null;
+  selectedCharacter1: any = null;
 
-mostrarFavorito() {
-  this.selectedFavorites = this.favorito; 
-}
+  mostrarFavorito() {
+    this.selectedFavorites = this.favorito;
+  }
 
   onCharacterSelected(c: Character) {
-    this.selectedCharacter = c;                 
+    this.selectedCharacter = c;
   }
 
   showFavorite(fav: Character) {
-    this.selectedCharacter = fav;              
+    this.selectedCharacter = fav;
   }
 }

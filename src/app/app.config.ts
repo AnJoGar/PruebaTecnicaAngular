@@ -10,12 +10,20 @@ import { HttpLink } from 'apollo-angular/http';
 import { InMemoryCache } from '@apollo/client';
 import { provideState, provideStore } from '@ngrx/store';
 import { favoritesReducer } from './state/favoritos/reducer';
+import { RickMortyAPI } from './servicios/rickmorty.token';
 export const appConfig: ApplicationConfig = {
   providers: [CommonModule,
     provideHttpClient(),
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes), provideClientHydration(withEventReplay()), provideHttpClient(), provideApollo(() => {
+    provideRouter(routes), provideClientHydration(withEventReplay()), provideHttpClient(),
+    
+        { 
+      provide: RickMortyAPI, 
+      useValue: 'https://rickandmortyapi.com/api' 
+    },
+    
+    provideApollo(() => {
         const httpLink = inject(HttpLink);
         return {
             link: httpLink.create({

@@ -1,20 +1,22 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Inject, Input, OnChanges } from '@angular/core';
 import { Rickmorty } from '../../servicios/rickmorty';
 import { Observable, switchMap, of, forkJoin } from 'rxjs';
 import { CommonModule } from '@angular/common';
+import { IRickMortyAPI } from '../../interfaces/IRickMortyAPI';
+import { RickMortyAPI } from '../../servicios/rickmorty.token';
 @Component({
   selector: 'app-detalles-lista',
   templateUrl: './detalles-lista.html',
-   standalone: true,                              
-  imports: [ CommonModule ],  
+  standalone: true,
+  imports: [CommonModule],
   styleUrl: './detalles-lista.css',
 })
 export class DetallesLista implements OnChanges {
   @Input() character: any = null;
   details$!: Observable<any>;
-   
 
-  constructor(private service: Rickmorty) {}
+
+  constructor(private service1: Rickmorty,@Inject(RickMortyAPI) private service: IRickMortyAPI,) { }
 
   ngOnChanges() {
     if (!this.character) return;
@@ -30,9 +32,9 @@ export class DetallesLista implements OnChanges {
 
         return forkJoin({
           details: of(details),
-          originResident: originResUrl ? this.service.getByUrl(originResUrl) : of(null),
-          locationResident: locationResUrl ? this.service.getByUrl(locationResUrl) : of(null),
-          episode: episodeUrl ? this.service.getByUrl(episodeUrl) : of(null)
+          originResident: originResUrl ? this.service1.getByUrl(originResUrl) : of(null),
+          locationResident: locationResUrl ? this.service1.getByUrl(locationResUrl) : of(null),
+          episode: episodeUrl ? this.service1.getByUrl(episodeUrl) : of(null)
         });
       })
     );
